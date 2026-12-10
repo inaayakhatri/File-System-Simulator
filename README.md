@@ -1,10 +1,10 @@
-# 🌸 File System Simulator
+# File System Simulator
 
 A small file system built from scratch in C++, with both a terminal shell and a graphical (Qt) interface. You can create folders and files, move around, search, delete, restore, undo and redo, and everything is saved between sessions.
 
 I built it as my Data Structures and Algorithms project, to use the concepts from the course in one program and to practise designing its structure.
 
-## ✨ Features
+## Features
 
 - Create, rename, copy and delete files and folders
 - View, write and append file contents
@@ -17,7 +17,7 @@ I built it as my Data Structures and Algorithms project, to use the concepts fro
 - Import real files from disk and export them back
 - Command history
 
-## 🧠 Data structures and algorithms
+## Data structures and algorithms
 
 | Concept | Where it's used | Why |
 |---|---|---|
@@ -29,12 +29,6 @@ I built it as my Data Structures and Algorithms project, to use the concepts fro
 | **Two stacks** | Undo and redo | The most recent change is reversed first |
 | **Circular queue** | Recycle bin | Holds 5 items; when full, the oldest is permanently deleted |
 | **Circular array** | Command history | Keeps the last 50 commands in fixed space |
-
-### How it fits together
-
-I started by sketching the structure as a tree in a drawing app:
-
-![Hand-drawn sketch of the folder tree](structure.png)
 
 ## 🚀 Getting started
 

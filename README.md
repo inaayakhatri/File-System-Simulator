@@ -30,7 +30,7 @@ I built it as my Data Structures and Algorithms project, to use the concepts fro
 | **Circular queue** | Recycle bin | Holds 5 items; when full, the oldest is permanently deleted |
 | **Circular array** | Command history | Keeps the last 50 commands in fixed space |
 
-## 🚀 Getting started
+## Getting started
 
 ### Requirements
 
@@ -72,7 +72,7 @@ The graphical app can also open a tree you saved earlier:
 ./build/filesystem my_tree.txt
 ```
 
-## 💻 Commands
+## Commands
 
 These work in the terminal shell and in the graphical app's console.
 
@@ -114,7 +114,7 @@ rm notes.txt
 restore
 ```
 
-## ⌨️ Keyboard shortcuts (graphical app)
+## Keyboard shortcuts (graphical app)
 
 | Shortcut | Action |
 |---|---|
@@ -128,11 +128,11 @@ restore
 | `Ctrl+L` | Clear the console |
 | `↑` / `↓` / `Tab` | In the console: previous command, next command, autocomplete |
 
-## 💾 Saving
+## Saving
 
 The session (tree, current folder, recycle bin, undo and redo stacks, and history) is saved automatically to `filesystem.txt` in the folder above the executable. With the build steps above, that is the project folder. Delete that file to start fresh.
 
-## 📁 Project structure
+## Project structure
 
 | Files | Responsibility |
 |---|---|
@@ -146,7 +146,7 @@ The session (tree, current folder, recycle bin, undo and redo stacks, and histor
 | `main.cpp` | Terminal entry point |
 | `MainWindow`, `gui_main.cpp` | Graphical interface |
 
-## ⚠️ Limitations
+## Limitations
 
 - The file system is simulated: it only touches real files when you save, load, import, export or autosave.
 - Names can't contain spaces or `/`.

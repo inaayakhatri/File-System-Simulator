@@ -13,7 +13,6 @@ void Node::setName(string n) { name = n; }
 void Node::setNext(Node *n) { next = n; }
 void Node::setPrevious(Node *p) { previous = p; }
 void Node::setParent(Folder *p) { parent = p; }
-void Node::setIsFolder(bool folder) { isFolder = folder; }
 
 string Node::getName() const { return name; }
 Node *Node::getNext() const { return next; }

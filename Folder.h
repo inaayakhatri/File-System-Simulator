@@ -7,20 +7,11 @@ class Folder : public Node
 public:
     LinkedList children;
 
-    Folder(string n = "", Folder *p = nullptr) : Node(n, true, p) {}
+    Folder(string n = "", Folder *p = nullptr);
+    Folder(const Folder &folder);
 
-    void addFolder(string name, Folder* currentParent)
-    {
-        children.mkdir(name, currentParent);
-    }
+    bool addFolder(string name, Folder *currentParent);
+    bool addFile(string name, Folder *currentParent);
 
-    void addFile(string name, Folder* currentParent)
-    {
-        children.touch(name, currentParent);
-    }
-
-    Folder(Folder &folder)
-    {
-        children = new folder.children;
-    }
+    int getSize() const override;
 };

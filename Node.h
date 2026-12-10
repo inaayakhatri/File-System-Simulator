@@ -3,7 +3,7 @@
 
 using namespace std;
 
-class Folder; // Forward declaration
+class Folder;
 
 class Node
 {
@@ -17,11 +17,12 @@ public:
     Node(string n = "", bool folder = false, Folder *p = nullptr);
     virtual ~Node() {}
 
-    void setName(string n); //renaming
+    virtual int getSize() const = 0;
+
+    void setName(string n);
     void setNext(Node *n);
     void setPrevious(Node *p);
     void setParent(Folder *p);
-    void setIsFolder(bool folder);
 
     string getName() const;
     Node *getNext() const;

@@ -1,5 +1,5 @@
 #include "LinkedList.h"
-#include "Folder.h" // Full definition needed here to instantiate Folder in mkdir
+#include "Folder.h"
 #include "File.h"
 #include <iostream>
 
@@ -11,6 +11,17 @@ LinkedList::LinkedList()
     tail = nullptr;
 }
 
+LinkedList::~LinkedList()
+{
+    Node *current = head;
+    while (current != nullptr)
+    {
+        Node *next = current->getNext();
+        delete current;
+        current = next;
+    }
+}
+
 void LinkedList::insert(Node *newNode, Folder *currentParent)
 {
     if (newNode == nullptr || checkDuplicate(newNode->getName()))
@@ -20,52 +31,68 @@ void LinkedList::insert(Node *newNode, Folder *currentParent)
     newNode->setNext(nullptr);
     newNode->setPrevious(nullptr);
 
-    // If the list is empty
     if (head == nullptr)
     {
         head = tail = newNode;
     }
     else
     {
-        // Attach to the current tail
         tail->setNext(newNode);
         newNode->setPrevious(tail);
-        tail = newNode; // Update tail pointer to the new node
+        tail = newNode;
     }
 }
 
-void LinkedList::mkdir(string name, Folder *currentParent)
+bool LinkedList::validName(const string &name, const char *command)
 {
-    if (checkDuplicate(name))
+    if (name.empty() || name == "." || name == ".." || name.find('/') != string::npos)
     {
-        cout << "An item with that name already exists." << endl;
-        return;
+        cout << command << ": invalid name '" << name << "'" << endl;
+        return false;
     }
-
-    Folder *newFolder = new Folder(name, currentParent); // isFolder = true
-    insert(newFolder, currentParent);                    // Uses shared logic
+    return true;
 }
 
-void LinkedList::touch(string name, Folder *currentParent)
+bool LinkedList::mkdir(string name, Folder *currentParent)
 {
+    if (!validName(name, "mkdir"))
+        return false;
     if (checkDuplicate(name))
     {
-        cout << "An item with that name already exists." << endl;
-        return;
+        cout << "mkdir: cannot create directory '" << name << "': File exists" << endl;
+        return false;
     }
 
-    File *newFile = new File(name, currentParent); // isFolder = false
-    insert(newFile, currentParent);                // Uses shared logic
+    Folder *newFolder = new Folder(name, currentParent);
+    insert(newFolder, currentParent);
+    return true;
+}
+
+bool LinkedList::touch(string name, Folder *currentParent)
+{
+    if (!validName(name, "touch"))
+        return false;
+    if (checkDuplicate(name))
+        return false;
+
+    File *newFile = new File(name, currentParent);
+    insert(newFile, currentParent);
+    return true;
 }
 
 bool LinkedList::checkDuplicate(string name)
 {
+    return find(name) != nullptr;
+}
+
+Node *LinkedList::find(string name) const
+{
     for (Node *current = head; current != nullptr; current = current->getNext())
     {
         if (current->getName() == name)
-            return true;
+            return current;
     }
-    return false;
+    return nullptr;
 }
 
 bool LinkedList::compareAlphabetical(Node *a, Node *b)
@@ -85,39 +112,11 @@ bool LinkedList::compareSize(Node *a, Node *b)
     return compareAlphabetical(a, b);
 }
 
-void LinkedList::remove(string name)
+Node *LinkedList::detach(string name)
 {
-    if (head == nullptr)
-        return;
-
-    Node *current = head;
-    while (current != nullptr && current->getName() != name)
-    {
-        current = current->getNext();
-    }
-
+    Node *current = find(name);
     if (current == nullptr)
-        return;
-
-    if (current->getIsFolder() == true)
-    {
-        Folder *folder = dynamic_cast<Folder *>(current);
-        if (folder == nullptr)
-        {
-            cerr << "Error: node is marked as a folder but is not a Folder object." << endl;
-            return;
-        }
-
-        char choice;
-        cout << "This folder contains:" << endl;
-        folder->children.ls();
-        cout << "Are you sure you want to delete? (y/N): ";
-        cin >> choice;
-        if (choice == 'N')
-        {
-            return;
-        }
-    }
+        return nullptr;
 
     if (current == head)
     {
@@ -139,7 +138,39 @@ void LinkedList::remove(string name)
         current->getNext()->setPrevious(current->getPrevious());
     }
 
-    delete current;
+    current->setNext(nullptr);
+    current->setPrevious(nullptr);
+    return current;
+}
+
+Node *LinkedList::remove(string name)
+{
+    Node *current = find(name);
+    if (current == nullptr)
+    {
+        cout << "rm: cannot remove '" << name << "': No such file or directory" << endl;
+        return nullptr;
+    }
+
+    if (current->getIsFolder() == true)
+    {
+        Folder *folder = dynamic_cast<Folder *>(current);
+        if (folder == nullptr)
+        {
+            cerr << "Error: node is marked as a folder but is not a Folder object." << endl;
+            return nullptr;
+        }
+
+        cout << "This folder contains:" << endl;
+        folder->children.ls();
+        cout << "Are you sure you want to delete? (y/N): ";
+        string answer;
+        getline(cin, answer);
+        if (answer != "y" && answer != "Y")
+            return nullptr;
+    }
+
+    return detach(name);
 }
 
 void LinkedList::ls()
@@ -160,7 +191,8 @@ void LinkedList::ls()
         tail = current;
         current = current->getNext();
     }
-    cout << endl;
+    if (head != nullptr)
+        cout << endl;
 }
 
 Node *LinkedList::merge(Node *a, Node *b, bool (LinkedList::*compare)(Node *, Node *))
@@ -202,7 +234,6 @@ void LinkedList::split(Node *source, Node **frontRef, Node **backRef)
     slow = source;
     fast = source->getNext();
 
-    // 'fast' moves 2 steps, 'slow' moves 1 step
     while (fast != nullptr)
     {
         fast = fast->getNext();
@@ -213,7 +244,6 @@ void LinkedList::split(Node *source, Node **frontRef, Node **backRef)
         }
     }
 
-    // 'slow' is right before the midpoint, so split it there
     *frontRef = source;
     *backRef = slow->getNext();
     slow->setNext(nullptr);
@@ -223,7 +253,6 @@ void LinkedList::split(Node *source, Node **frontRef, Node **backRef)
 
 Node *LinkedList::mergeSort(Node *nodeHead, bool (LinkedList::*compare)(Node *, Node *))
 {
-    // Base case: 0 or 1 item
     if (nodeHead == nullptr || nodeHead->getNext() == nullptr)
     {
         return nodeHead;
@@ -232,14 +261,11 @@ Node *LinkedList::mergeSort(Node *nodeHead, bool (LinkedList::*compare)(Node *, 
     Node *a;
     Node *b;
 
-    // Split the list into 'a' and 'b' halves
     split(nodeHead, &a, &b);
 
-    // Recursively sort the sublists
     a = mergeSort(a, compare);
     b = mergeSort(b, compare);
 
-    // Merge the sorted halves back together
     Node *sorted = merge(a, b, compare);
     if (sorted != nullptr)
         sorted->setPrevious(nullptr);
@@ -265,7 +291,118 @@ void LinkedList::ls_size()
     cout << endl;
 }
 
-Node * LinkedList::getHead()
+Node *LinkedList::getHead() const
 {
     return head;
+}
+
+bool LinkedList::rename(string oldName, string newName)
+{
+    Node *target = find(oldName);
+    if (target == nullptr)
+    {
+        cout << "mv: cannot stat '" << oldName << "': No such file or directory" << endl;
+        return false;
+    }
+
+    if (!validName(newName, "mv"))
+        return false;
+    if (oldName == newName)
+    {
+        cout << "mv: '" << oldName << "' and '" << newName << "' are the same file" << endl;
+        return false;
+    }
+
+    Node *existing = find(newName);
+    if (existing != nullptr && existing != target)
+    {
+        cout << "mv: cannot rename '" << oldName << "' to '" << newName << "': File exists" << endl;
+        return false;
+    }
+
+    target->setName(newName);
+    return true;
+}
+
+bool LinkedList::copy(string name, string newName)
+{
+    Node *source = find(name);
+    if (source == nullptr)
+    {
+        cout << "cp: cannot stat '" << name << "': No such file or directory" << endl;
+        return false;
+    }
+    if (!validName(newName, "cp"))
+        return false;
+    if (checkDuplicate(newName))
+    {
+        cout << "cp: cannot create '" << newName << "': File exists" << endl;
+        return false;
+    }
+
+    Folder *parent = source->getParent();
+    Node *clone = nullptr;
+    if (Folder *sourceFolder = dynamic_cast<Folder *>(source))
+        clone = new Folder(*sourceFolder);
+    else if (File *sourceFile = dynamic_cast<File *>(source))
+        clone = new File(*sourceFile);
+    if (clone == nullptr)
+        return false;
+
+    clone->setName(newName);
+    insert(clone, parent);
+    return true;
+}
+
+void LinkedList::cat(string name) const
+{
+    Node *target = find(name);
+    if (target == nullptr)
+    {
+        cout << "cat: " << name << ": No such file or directory" << endl;
+        return;
+    }
+    File *file = dynamic_cast<File *>(target);
+    if (file == nullptr)
+    {
+        cout << "cat: " << name << ": Is a directory" << endl;
+        return;
+    }
+    cout << file->getContent() << endl;
+}
+
+bool LinkedList::write(string name, string content) const
+{
+    Node *target = find(name);
+    if (target == nullptr)
+    {
+        cout << "write: " << name << ": No such file or directory" << endl;
+        return false;
+    }
+    File *file = dynamic_cast<File *>(target);
+    if (file == nullptr)
+    {
+        cout << "write: " << name << ": Is a directory" << endl;
+        return false;
+    }
+    file->setContent(content);
+    return true;
+}
+
+bool LinkedList::append(string name, string content) const
+{
+    Node *target = find(name);
+    if (target == nullptr)
+    {
+        cout << "append: " << name << ": No such file or directory" << endl;
+        return false;
+    }
+    File *file = dynamic_cast<File *>(target);
+    if (file == nullptr)
+    {
+        cout << "append: " << name << ": Is a directory" << endl;
+        return false;
+    }
+    file->setContent(file->getContent() + content);
+    return true;
 }

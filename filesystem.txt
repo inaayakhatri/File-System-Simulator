@@ -1,0 +1,257 @@
+DSSESSION1
+8 /Uni/DSA
+TREE
+D inaayan
+D Uni
+D DSA
+F bst.txt 24
+binary trees are so cool
+D midterm
+E
+E
+D Discrete
+E
+E
+D inaayasuni
+E
+D hello
+F inaaya.txt 26
+to do list for today:
+
+-
+-
+F untitled.txt 0
+
+E
+E
+BIN 3
+6 /hello
+10 new_folder
+D new_folder
+E
+6 /hello
+6 hw.txt
+F hw.txt 0
+
+1 /
+12 untitled.txt
+F untitled.txt 24
+hello my name is inaaya
+
+UNDO 26
+R 0 -1
+1 /
+5 hello
+0 
+0 
+0 
+R 1 -1
+1 /
+12 untitled.txt
+0 
+0 
+0 
+R 4 -1
+1 /
+12 untitled.txt
+0 
+0 
+24 hello my name is inaaya
+
+R 1 -1
+6 /hello
+15 tanisstupid.txt
+0 
+0 
+0 
+R 0 -1
+6 /hello
+10 new_folder
+0 
+0 
+0 
+R 4 -1
+6 /hello
+15 tanisstupid.txt
+0 
+0 
+19 tan does not study
+
+R 2 -1
+1 /
+12 untitled.txt
+0 
+0 
+0 
+R 2 -1
+6 /hello
+15 tanisstupid.txt
+0 
+0 
+0 
+R 2 0
+6 /hello
+10 new_folder
+0 
+0 
+0 
+R 1 -1
+6 /hello
+12 untitled.txt
+0 
+0 
+0 
+R 1 -1
+6 /hello
+14 untitled_2.txt
+0 
+0 
+0 
+R 3 -1
+6 /hello
+10 inaaya.txt
+14 untitled_2.txt
+0 
+0 
+R 4 -1
+6 /hello
+10 inaaya.txt
+0 
+0 
+26 to do list for today:
+
+-
+-
+R 2 -1
+6 /hello
+10 inaaya.txt
+0 
+0 
+0 
+R 1 -1
+6 /hello
+6 hw.txt
+0 
+0 
+0 
+R 2 1
+6 /hello
+6 hw.txt
+0 
+0 
+0 
+R 2 2
+1 /
+12 untitled.txt
+0 
+0 
+0 
+R 2 -1
+1 /
+5 hello
+0 
+0 
+0 
+R 0 -1
+1 /
+10 inaayasuni
+0 
+0 
+0 
+R 2 -1
+1 /
+10 inaayasuni
+0 
+0 
+0 
+R 0 -1
+1 /
+3 Uni
+0 
+0 
+0 
+R 0 -1
+4 /Uni
+3 DSA
+0 
+0 
+0 
+R 0 -1
+4 /Uni
+8 Discrete
+0 
+0 
+0 
+R 1 -1
+8 /Uni/DSA
+7 bst.txt
+0 
+0 
+0 
+R 4 -1
+8 /Uni/DSA
+7 bst.txt
+0 
+0 
+24 binary trees are so cool
+R 0 -1
+8 /Uni/DSA
+7 midterm
+0 
+0 
+0 
+REDO 0
+HISTORY 50
+3 bin
+7 restore
+3 bin
+9 cd /hello
+3 bin
+3 bin
+18 rm tanisstupid.txt
+13 rm new_folder
+18 touch untitled.txt
+20 touch untitled_2.txt
+32 rename untitled_2.txt inaaya.txt
+5 cd ..
+9 cd /hello
+43 write inaaya.txt to do list for today:
+
+-
+-
+13 rm inaaya.txt
+12 touch hw.txt
+7 restore
+3 bin
+9 rm hw.txt
+4 cd /
+15 rm untitled.txt
+8 rm hello
+7 history
+5 clear
+4 help
+4 help
+16 mkdir inaayasuni
+13 cd inaayasuni
+4 cd /
+13 rm inaayasuni
+9 mkdir Uni
+7 cd /Uni
+9 mkdir DSA
+14 mkdir Discrete
+6 cd DSA
+13 touch bst.txt
+38 write bst.txt binary trees are so cool
+5 cd ..
+2 cd
+16 cd /Uni/Discrete
+7 cd /Uni
+3 bin
+7 restore
+7 restore
+6 cd DSA
+13 mkdir midterm
+13 rmdir midterm
+4 help
+4 undo
+4 redo

@@ -4,15 +4,12 @@
 class File : public Node
 {
     string content;
-    int size;
 
 public:
-    File(string n, Folder *p = nullptr, string c = "", int s = 0);
+    File(string n, Folder *p = nullptr, string c = "");
 
     string getContent() const;
     void setContent(string c);
-    int getSize() const;
-    void setSize(int s);
 
-    File()
+    int getSize() const override { return content.size(); }
 };
